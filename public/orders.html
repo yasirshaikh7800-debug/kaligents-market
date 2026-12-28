@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KALIGENTS — Order Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>🌍 Free Worldwide Shipping on Orders Over $150</span>
+    <span>✦ Handcrafted Premium Leather — 100% Genuine</span>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">KALI<span>GENTS</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="/">← Back to Store</a>
+      <a href="/#collection">Shop Leather</a>
+    </nav>
+  </header>
+
+  <main class="orders-page">
+    <p class="section-tag">✦ KALIGENTS GLOBAL ORDER TRACKER</p>
+    <h1 class="section-title">Customer <span class="italic">Orders</span></h1>
+    <div id="ordersList" class="orders-list"></div>
+  </main>
+
+  <script>
+    async function loadOrders() {
+      const res = await fetch('/api/orders');
+      const orders = await res.json();
+      const list = document.getElementById('ordersList');
+
+      if (!orders.length) {
+        list.innerHTML = '<p style="color:#a69683;">No orders yet. Place an order from the store!</p>';
+        return;
+      }
+
+      list.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <div class="order-head">
+            <strong>Order #${o.id} — ${o.customer}</strong>
+            <span class="order-status">${o.status}</span>
+          </div>
+          <p class="order-meta">📍 ${o.address} • 💳 ${o.payment} • 🕒 ${o.date}</p>
+          <div class="order-items">
+            ${o.items.map(it => `<span>${it.name} ($${it.price})</span>`).join('')}
+          </div>
+          <div class="order-total">Total: $${o.total}</div>
+        </div>
+      `).join('');
+    }
+    loadOrders();
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KALIGENTS — Global Leather Lifestyle Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+   <div class="top-bar">
+    <span>🌍 Free Worldwide Shipping on Orders Over $150</span>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span>✦ Handcrafted Premium Leather — 100% Genuine</span>
+      <select id="currencySelect" class="currency-select" aria-label="Select Country Currency">
+        <option value="USD">🇺🇸 USD ($)</option>
+        <option value="PKR">🇵🇰 PKR (₨)</option>
+        <option value="GBP">🇬🇧 GBP (£)</option>
+        <option value="EUR">🇪🇺 EUR (€)</option>
+        <option value="AED">🇦🇪 AED (د.إ)</option>
+        <option value="SAR">🇸🇦 SAR (﷼)</option>
+        <option value="INR">🇮🇳 INR (₹)</option>
+        <option value="CAD">🇨🇦 CAD (C$)</option>
+        <option value="AUD">🇦🇺 AUD (A$)</option>
+      </select>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">KALI<span>GENTS</span></div>
+      <div class="location">
+        <small>Deliver to</small>
+        <strong>🌐 Worldwide</strong>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search Loafers, Jackets, Wallets, Belts..." />
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#collection">Shop</a>
+      <a href="#sellerSection" class="sell-link">+ Sell on KALIGENTS</a>
+      <a href="/orders" class="orders-link">📦 Orders</a>
+    </nav>
+    <div class="cart-icon" id="cartIcon">🛒 <span class="cart-count" id="cartCount">0</span></div>
+  </header>
+
+  <div class="category-strip">
+    <button class="cat-btn active" data-cat="All">All Leather</button>
+    <button class="cat-btn" data-cat="Footwear">Footwear</button>
+    <button class="cat-btn" data-cat="Leather Jackets">Leather Jackets</button>
+    <button class="cat-btn" data-cat="Leather Wallets">Leather Wallets</button>
+    <button class="cat-btn" data-cat="Leather Belts">Leather Belts</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-left">
+        <p class="hero-tag">✦ KALIGENTS GLOBAL LEATHER MARKETPLACE</p>
+        <h1 class="hero-title">Genuine Leather.<br /><span class="italic">World-Class Craft.</span></h1>
+        <p class="hero-desc">
+          One marketplace. Global artisans. Handcrafted Leather Shoes, Jackets, Wallets, and Belts — only for those who appreciate genuine leather.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn btn-primary">Explore Leather Collection</a>
+          <a href="#sellerSection" class="btn btn-outline">Open Your Store →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=900&q=80&auto=format&fit=crop" alt="KALIGENTS Leather Loafer" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED SELLERS -->
+  <section class="sellers-strip">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">✦ VERIFIED GLOBAL BRANDS</p>
+        <h2 class="section-title">Featured <span class="italic">Sellers</span></h2>
+      </div>
+    </div>
+    <div class="seller-cards">
+      <div class="seller-card">
+        <div class="seller-badge">OFFICIAL</div>
+        <h4>KALIGENTS Official</h4>
+        <p>London, UK — Flagship Leather Atelier</p>
+      </div>
+      <div class="seller-card">
+        <div class="seller-badge">ITALIAN</div>
+        <h4>Milano Leather Co.</h4>
+        <p>Milan, Italy — Handcrafted Leather Goods</p>
+      </div>
+      <div class="seller-card">
+        <div class="seller-badge">HERITAGE</div>
+        <h4>Heritage Cobblers</h4>
+        <p>Karachi, Pakistan — Goodyear Welt Specialists</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="collection" id="collection">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">✦ PREMIUM LEATHER LIFESTYLE</p>
+        <h2 class="section-title">Shop <span class="italic">Leather Goods</span></h2>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="filter-sidebar">
+        <h3>Filters</h3>
+
+        <div class="filter-group">
+          <label>Subcategory</label>
+          <select id="subcatFilter">
+            <option value="All">All Subcategories</option>
+            <option value="Loafers">Loafers</option>
+            <option value="Oxfords">Oxfords</option>
+            <option value="Chelsea Boots">Chelsea Boots</option>
+            <option value="Monk Straps">Monk Straps</option>
+            <option value="Derbies">Derbies</option>
+            <option value="Brogues">Brogues</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Wallets">Wallets</option>
+            <option value="Belts">Belts</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Max Price: <strong id="priceLabel">$500</strong></label>
+          <input type="range" id="priceRange" min="40" max="500" value="500" step="10" />
+        </div>
+
+        <div class="filter-group">
+          <label>Min Rating</label>
+          <select id="ratingFilter">
+            <option value="">Any Rating</option>
+            <option value="4.8">4.8★ & above</option>
+            <option value="4.5">4.5★ & above</option>
+            <option value="4.0">4.0★ & above</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Seller Store</label>
+          <select id="sellerFilter">
+            <option value="">All Sellers</option>
+            <option value="KALIGENTS Official">KALIGENTS Official</option>
+            <option value="Milano Leather Co.">Milano Leather Co.</option>
+            <option value="Heritage Cobblers">Heritage Cobblers</option>
+          </select>
+        </div>
+
+        <button class="btn btn-outline" id="resetFilters" style="width:100%;margin-top:10px;">Reset Filters</button>
+      </aside>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- STRICT SELLER VERIFICATION SECTION -->
+  <section class="sellers-section" id="sellerSection">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">✦ STRICT VERIFICATION (eBay/Amazon Style)</p>
+        <h2 class="section-title">Open Your Own <span class="italic">Store on KALIGENTS</span></h2>
+        <p style="color:#a69683;font-size:0.85rem;margin-top:6px;">Fake stores allowed nahi. Pehle apna CNIC / Passport / National ID verify karein, phir product publish karein.</p>
+      </div>
+    </div>
+
+    <!-- STEP A: Register Seller with CNIC / ID -->
+    <div class="seller-auth-box">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px;color:#f5c88b;">Step 1: Verify Seller Account (CNIC / Passport / National ID)</h3>
+      <form id="sellerRegisterForm" class="admin-form">
+        <input type="text" id="regStoreName" placeholder="Store Name (e.g. Karachi Leathers)" required />
+        <input type="text" id="regOwner" placeholder="Owner Full Name" required />
+        <select id="regCountry" required>
+          <option value="">Select Country</option>
+          <option value="Pakistan">Pakistan</option>
+          <option value="India">India</option>
+          <option value="UAE">UAE</option>
+          <option value="UK">United Kingdom</option>
+          <option value="USA">USA</option>
+          <option value="Italy">Italy</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="regIdType" required>
+          <option value="">ID Type</option>
+          <option value="CNIC">Pakistan CNIC</option>
+          <option value="Passport">Passport</option>
+          <option value="National ID">National ID</option>
+        </select>
+        <input type="text" id="regIdNumber" placeholder="CNIC / Passport / National ID Number" required />
+        <button type="submit" class="btn btn-primary">Verify & Create Seller Account</button>
+      </form>
+      <div id="sellerRegMsg" style="margin-top:12px;font-size:0.85rem;color:#f5c88b;"></div>
+    </div>
+
+    <!-- STEP B: Publish Product (Requires Verified Store + CNIC/ID) -->
+    <div class="seller-auth-box" style="margin-top:24px;">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px;color:#f5c88b;">Step 2: Publish Leather Product (Verified Sellers Only)</h3>
+      <form id="productForm" class="admin-form">
+        <input type="text" id="name" placeholder="Product Name (e.g. Handmade Leather Belt)" required />
+        <select id="category">
+          <option value="Footwear">Footwear</option>
+          <option value="Leather Jackets">Leather Jackets</option>
+          <option value="Leather Wallets">Leather Wallets</option>
+          <option value="Leather Belts">Leather Belts</option>
+        </select>
+        <input type="text" id="subcategory" placeholder="Subcategory (Loafers/Oxfords/Jackets/Wallets/Belts)" />
+        <input type="number" id="price" placeholder="Price ($)" required />
+        <input type="text" id="badge" placeholder="Badge (New / Hot / Premium / Limited)" />
+        <input type="url" id="image" placeholder="Direct Product Image URL" required />
+        <input type="text" id="seller" placeholder="Your Verified Store Name" required />
+        <input type="text" id="sellerIdNumber" placeholder="Your Verified CNIC / Passport / ID Number" required />
+        <textarea id="desc" placeholder="Describe leather quality, craftsmanship..."></textarea>
+        <button type="submit" class="btn btn-primary">Publish Product to KALIGENTS Market</button>
+      </form>
+      <div id="productMsg" style="margin-top:12px;font-size:0.85rem;color:#f5c88b;"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="logo">KALI<span>GENTS</span></div>
+        <p>Global Leather Lifestyle Marketplace. Every artisan, every store, one world-class leather destination.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#collection">Footwear</a>
+        <a href="#collection">Leather Jackets</a>
+        <a href="#collection">Leather Wallets</a>
+        <a href="#collection">Leather Belts</a>
+      </div>
+      <div>
+        <h4>Marketplace</h4>
+        <a href="#sellerSection">Sell on KALIGENTS</a>
+        <a href="/orders">Track Orders</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KALIGENTS Global Leather Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Bag</h3>
+      <button id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+      <input type="text" id="buyerName" placeholder="Full Name" required />
+      <input type="text" id="buyerAddress" placeholder="Delivery Address & City" required />
+      <select id="paymentMethod">
+        <option value="Cash on Delivery">Cash on Delivery (Worldwide)</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Card Payment">Credit / Debit Card</option>
+      </select>
+      <button class="btn btn-primary" id="checkoutBtn" style="width:100%;">Place Global Order</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="review-modal" id="productModal">
+    <div class="review-modal-content product-modal-content">
+      <div class="review-modal-header">
+        <h3 id="modalProductName">Product Detail</h3>
+        <button id="productModalClose">✕</button>
+      </div>
+      <div id="productModalBody" class="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div class="review-modal" id="reviewModal">
+    <div class="review-modal-content">
+      <div class="review-modal-header">
+        <h3 id="reviewProductName">Product Reviews</h3>
+        <button id="reviewClose">✕</button>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+      <form id="reviewForm" class="review-form">
+        <input type="text" id="reviewName" placeholder="Your Name" required />
+        <select id="reviewRating" required>
+          <option value="">Select Rating</option>
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★ (4)</option>
+          <option value="3">★★★ (3)</option>
+          <option value="2">★★ (2)</option>
+          <option value="1">★ (1)</option>
+        </select>
+        <textarea id="reviewComment" placeholder="Write your review..."></textarea>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

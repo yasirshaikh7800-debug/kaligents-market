@@ -1,0 +1,5 @@
+[
+  { "id": 1, "storeName": "KALIGENTS Official", "owner": "KALIGENTS HQ", "country": "UK", "idType": "Passport", "idNumber": "VERIFIED-OFFICIAL", "verified": true },
+  { "id": 2, "storeName": "Milano Leather Co.", "owner": "Marco Rossi", "country": "Italy", "idType": "Passport", "idNumber": "IT-883920", "verified": true },
+  { "id": 3, "storeName": "Heritage Cobblers", "owner": "Adeel Khan", "country": "Pakistan", "idType": "CNIC", "idNumber": "42101-XXXXXXX-1", "verified": true }
+]
